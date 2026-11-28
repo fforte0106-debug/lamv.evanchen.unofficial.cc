@@ -33,7 +33,7 @@ done
 rclone sync --verbose --copy-links outputs/ web:upload/1802
 rclone copy --verbose --copy-links published/ web:textbooks
 
-wrangler pages deploy html/_site --project-name lamv
+wrangler pages deploy html/_site --project-name lamv-evanchen-cc
 
 # Records the commit that was last deployed
 git rev-parse HEAD >.last-sync
