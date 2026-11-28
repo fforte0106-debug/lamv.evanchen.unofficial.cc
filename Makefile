@@ -23,6 +23,18 @@ published/poster-stokes.pdf: figures/integrals-stokes.asy figures/stokes_base.as
 lamv.pdf: lamv.typ $(wildcard src/*.typ) $(SVG_OUTPUTS)
 	typst compile $<
 
+# HTML edition (experimental Typst bundle export): one page per chapter in html/_site/
+html: html/main.typ $(SVG_OUTPUTS)
+	typst compile --root . --features html,bundle --format bundle html/main.typ html/_site
+
+html/main.typ: lamv.typ html/gen.py $(wildcard src/*.typ)
+	python3 html/gen.py
+
+html-watch: html/main.typ $(SVG_OUTPUTS)
+	typst watch --root . --features html,bundle --format bundle html/main.typ html/_site
+
+.PHONY: html html-watch
+
 TYPST_PACKAGE_PATH ?= $(shell typst info -f yaml | sed -n 's/^  package-path: //p')
 EVAN_VERSION := 1.0.0
 EVAN_URL := https://raw.githubusercontent.com/vEnhance/dotfiles/main/local/share/typst/packages/local/evan/$(EVAN_VERSION)

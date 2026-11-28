@@ -3,3 +3,5 @@
 outputs/*
 !outputs/.gitkeep
 worksheets/*
+html/main.typ
+html/_site/
