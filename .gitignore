@@ -5,3 +5,4 @@ outputs/*
 worksheets/*
 html/main.typ
 html/_site/
+.last-sync

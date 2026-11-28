@@ -3,7 +3,9 @@ SVG_OUTPUTS := $(ASY_INPUTS:.asy=.svg)
 TYP_INPUTS := $(wildcard recitations/*.typ extras/*.typ *.typ)
 PDF_OUTPUTS := $(TYP_INPUTS:.typ=.pdf)
 
-all: $(SVG_OUTPUTS) $(PDF_OUTPUTS) posters
+.PHONY: all figs posters html html-watch install-evan
+
+all: $(SVG_OUTPUTS) $(PDF_OUTPUTS) posters html
 
 figs: $(SVG_OUTPUTS)
 
@@ -24,7 +26,9 @@ lamv.pdf: lamv.typ $(wildcard src/*.typ) $(SVG_OUTPUTS)
 	typst compile $<
 
 # HTML edition (experimental Typst bundle export): one page per chapter in html/_site/
-html: html/main.typ $(SVG_OUTPUTS)
+html: html/_site/index.html
+
+html/_site/index.html: html/main.typ html/layout.typ html/style.css $(wildcard html/fonts/*) $(wildcard src/*.typ) $(SVG_OUTPUTS)
 	typst compile --root . --features html,bundle --format bundle html/main.typ html/_site
 
 html/main.typ: lamv.typ html/gen.py $(wildcard src/*.typ)
@@ -32,8 +36,6 @@ html/main.typ: lamv.typ html/gen.py $(wildcard src/*.typ)
 
 html-watch: html/main.typ $(SVG_OUTPUTS)
 	typst watch --root . --features html,bundle --format bundle html/main.typ html/_site
-
-.PHONY: html html-watch
 
 TYPST_PACKAGE_PATH ?= $(shell typst info -f yaml | sed -n 's/^  package-path: //p')
 EVAN_VERSION := 1.0.0
