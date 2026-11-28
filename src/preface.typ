@@ -383,7 +383,7 @@ in return for the short time limit.
   #url("https://github.com/vEnhance/lamv.evanchen.cc").
   Note that it relies on an external file called `evan.typ`
   which you can find in my
-  #link("https://github.com/vEnhance/dotfiles/tree/main/typst/packages/local/evan/1.0.0")[dotfiles repository].
+  #link("https://github.com/vEnhance/dotfiles/tree/main/local/share/typst/packages/local/evan/1.0.0")[dotfiles repository].
   Thanks to the couple packages that were already used in `evan.typ`:
   - The v2 version of #url("https://github.com/sahasatvik/typst-theorems").
   - The v1 version of #url("https://github.com/jomaway/typst-gentle-clues").
