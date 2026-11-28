@@ -84,6 +84,25 @@ math[display="block"] {
   font-size: 1rem;
   color: var(--title);
 }
+.sidebar-pdf-link {
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+.sidebar-pdf-link a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: bold;
+}
+/* Document-with-folded-corner icon labelled "PDF". */
+.sidebar-pdf-link a::before {
+  content: "";
+  width: 1.1em;
+  height: 1.35em;
+  flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 27'%3E%3Cpath d='M1 1h13l7 7v18H1z' fill='%23fff' stroke='%23c62828' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14 1v7h7' fill='none' stroke='%23c62828' stroke-width='1.6' stroke-linejoin='round'/%3E%3Crect x='0' y='13' width='18' height='8' rx='1' fill='%23c62828'/%3E%3Ctext x='9' y='19.6' font-family='sans-serif' font-size='6.5' font-weight='bold' fill='%23fff' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
 .sidebar ol {
   padding-left: 0;
 }
@@ -282,6 +301,37 @@ blockquote {
 .titleblock .author {
   font-variant: small-caps;
   font-size: 1.4rem;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0 0 2rem;
+}
+main .buttons a.button {
+  display: inline-block;
+  padding: 0.55em 1.2em;
+  border-radius: 6px;
+  color: white;
+  background: var(--title);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  font-family: "Noto Sans", "Libertinus Sans", system-ui, sans-serif;
+  font-weight: bold;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+main .buttons a.button:hover {
+  background: #005f8a;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
+}
+main .buttons a.button:active {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transform: translateY(0);
 }
 .cover {
   display: block;
