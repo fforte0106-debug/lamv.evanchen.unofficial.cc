@@ -8,7 +8,7 @@
   report-style: true,
 )
 
-#rect(stroke: 2pt)[#image("lamv-cover-art.png", width: 100%)]
+#rect(stroke: 2pt)[#image("lamv-cover-art.jpg", width: 100%)]
 
 #pagebreak()
 
