@@ -1,6 +1,6 @@
 # Contributing
 
-Please submit [pull requests](https://github.com/vEnhance/1802/pulls)!
+Please submit [pull requests](https://github.com/vEnhance/lamv.evanchen.cc/pulls)!
 Things that you can help with:
 
 1. Find some typos! There are plenty. This book is new and still being tested.

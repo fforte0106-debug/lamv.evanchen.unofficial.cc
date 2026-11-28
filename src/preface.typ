@@ -339,7 +339,7 @@ in return for the short time limit.
 
   (Your name could be here too --- find me some typos!
   If you know how to open a GitHub pull request,
-  the relevant repository is #url("https://github.com/vEnhance/1802").)
+  the relevant repository is #url("https://github.com/vEnhance/lamv.evanchen.cc").)
 
 - Thank you to Catherine Xu for the cover art.
   You can download a full-resolution copy at
@@ -380,7 +380,7 @@ in return for the short time limit.
   Typst is quite new and you should check them out if you'd like to give them a try!
 
   You can see the source code for this textbook at
-  #url("https://github.com/vEnhance/1802").
+  #url("https://github.com/vEnhance/lamv.evanchen.cc").
   Note that it relies on an external file called `evan.typ`
   which you can find in my
   #link("https://github.com/vEnhance/dotfiles/tree/main/typst/packages/local/evan/1.0.0")[dotfiles repository].
