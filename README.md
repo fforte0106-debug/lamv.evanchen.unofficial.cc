@@ -16,7 +16,7 @@ see the [18.02 recitation page on evanchen.cc](https://web.evanchen.cc/1802.html
 
 ## License
 
-Per MIT OpenCourseWare, we use [CC BY-NC-SA 4.0](LICENSE.txt).
+Per MIT OpenCourseWare, we use [CC BY-NC-SA 4.0](LICENSE).
 
 ## Contributing
 
@@ -24,7 +24,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) if you'd like to help out.
 
 ## Fan translations
 
-The [CC BY-NC-SA 4.0 license](LICENSE.txt) permits
+The [CC BY-NC-SA 4.0 license](LICENSE) permits
 noncommercial fan translations of the book under compatible licenses.
 So far we have:
 
