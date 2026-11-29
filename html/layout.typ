@@ -89,14 +89,80 @@
   }),
 )
 
+/// Typst stores image sizes as `relative` (e.g. `60% + 0pt`, `0% + 311.81pt`);
+/// convert to CSS, or none for `auto`.
+#let _css-size(v) = {
+  if type(v) == relative {
+    if v.length == 0pt { repr(v.ratio) } else if v.ratio == 0% { repr(v.length) } else {
+      "calc(" + repr(v.ratio) + " + " + repr(v.length) + ")"
+    }
+  } else if type(v) in (ratio, length) { repr(v) } else { none }
+}
+
 /// Render chapter images as <img src="figures/..."> pointing at bundle assets
 #let external-images(body) = {
   show image: it => {
     if type(it.source) == str and (it.source.starts-with("figures/") or it.source.starts-with("media/")) {
       let attrs = (src: it.source, alt: if it.alt == none { "" } else { it.alt }, loading: "lazy")
-      if type(it.width) == ratio { attrs.insert("style", "width: " + repr(it.width)) }
+      let css = ()
+      let w = _css-size(it.width)
+      let h = _css-size(it.height)
+      if w != none { css.push("width: " + w) }
+      if h != none { css.push("height: " + h) }
+      if css.len() > 0 { attrs.insert("style", css.join("; ")) }
       html.elem("img", attrs: attrs)
     } else { it }
+  }
+  body
+}
+
+/// ctheorems renders a theorem reference as `link(thm.loc, thm.number)` using values read
+/// back from a `state`, so the link's content keeps changing for several layout passes.
+/// Each change gives the link a fresh location whose page isn't known yet, and across the
+/// whole bundle this doesn't settle within Typst's five passes; bundle export then fails
+/// with "failed to resolve cross-link". Wrapping the whole reference in one outer link
+/// (and dropping ctheorems' inner link) avoids this.
+#let stable-thm-links(body) = {
+  show ref: it => {
+    let el = it.element
+    if el == none or el.func() != figure or el.kind != "thm-env" { return it }
+    let target = el.location()
+    link(target, { show link: l => l.body; it })
+  }
+  body
+}
+
+/// Typst's HTML export flattens `grid` into a bare <div> with no columns, so every cell
+/// stacks vertically. Emit a CSS grid instead, keeping the column count, per-column
+/// horizontal alignment, and gutters. Column gutters can vary per column (e.g. pairing
+/// each image with its caption), which CSS `column-gap` can't express, so each one
+/// becomes right padding on the cells before it.
+#let css-grids(body) = {
+  show grid: it => {
+    let n = if type(it.columns) == int { it.columns } else { it.columns.len() }
+    let pick(v, i) = if type(v) == array { if v.len() == 0 { none } else { v.at(calc.rem(i, v.len())) } } else { v }
+    let gap(v) = { let c = _css-size(v); if c == none { "0pt" } else { c } }
+    let justify(a) = if a == none or type(a) == function { "center" } else {
+      let x = if type(a) == alignment and a.axis() == "vertical" { none } else { a.x }
+      if x == left or x == start { "start" } else if x == right or x == end { "end" } else { "center" }
+    }
+    let style = (
+      "display: grid",
+      "grid-template-columns: repeat(" + str(n) + ", auto)",
+      "justify-content: safe center",
+      "overflow-x: auto",
+      "align-items: center",
+      "row-gap: " + gap(pick(it.row-gutter, 0)),
+    ).join("; ")
+    html.elem("div", attrs: (class: "grid", style: style), {
+      for (i, c) in it.children.enumerate() {
+        let body = if c.func() == grid.cell { c.body } else { c }
+        let col = calc.rem(i, n)
+        let cell-style = "justify-self: " + justify(pick(it.align, col))
+        if col < n - 1 { cell-style += "; padding-right: " + gap(pick(it.column-gutter, col)) }
+        html.elem("div", attrs: (style: cell-style), body)
+      }
+    })
   }
   body
 }
