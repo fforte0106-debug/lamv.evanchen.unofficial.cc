@@ -14,7 +14,6 @@ TARGETS=(
   recitations/welcome-slides.pdf
   recitations/tsafe-1802.pdf
   recitations/r{02..24}.pdf
-  answerkeys/r{02..23}s.pdf
   extras/bonus1.pdf
   extras/mockmt2.pdf
   extras/mockmt3.pdf
