@@ -15,6 +15,8 @@ if (($# > 0)); then
     fi
   done
   [[ -n $target_sha ]] || exit 0
+else
+  target_sha=$(git rev-parse HEAD)
 fi
 
 make -q all >/dev/null 2>&1
