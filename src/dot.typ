@@ -308,7 +308,7 @@ You should notice we get the same numbers as before.
 
 Let's also do the example in @fig-dot-project2.
 #sample[
-  Suppose $bf(v) = vec(-3,3)$ and $bf(w) = vec(4,1)$, as in @fig-dot-project1.
+  Suppose $bf(v) = vec(-3,3)$ and $bf(w) = vec(4,1)$, as in @fig-dot-project2.
   Calculate $op("proj")_(bf(w))(bf(v))$.
 ]
 #soln[
