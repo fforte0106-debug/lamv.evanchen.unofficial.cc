@@ -279,7 +279,7 @@ is just always true.
     is a vector (actually a multiple of $bf(w)$).
 ]
 #warning[
-  It's possible to write the projection formula written in other equivalent ways, e.g.
+  It's possible to write the projection formula in other equivalent ways, e.g.
   $ op("proj")_(bf(w))(bf(v))
     = op("comp")_(bf(w))(bf(v)) (bf(w)) / (|bf(w)|)
     = ( (bf(v) dot bf(w)) / (|bf(w)|) ) (bf(w)) / (|bf(w)|)
