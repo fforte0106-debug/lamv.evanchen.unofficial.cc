@@ -1,13 +1,13 @@
 #import "@local/evan:1.0.0":*
 
-= Review of vectors
+= 벡터의 도입
 
-== [TEXT] Notation for scalars, vectors, points
+== [TEXT] 스칼라, 벡터, 점의 표기
 
-If you haven't seen the symbol $RR$ before, let's introduce it now:
+기호 $RR$을 본 적이 없다면 지금 소개한다:
 #definition[
-  We denote by $RR$ the real numbers, so $3, sqrt(2), -pi$ are elements of $RR$.
-  Sometimes we'll also refer to a real number as a *scalar*.
+ 우린 $RR$을 실수 전체의 집합으로 정의한다. 예컨대 $3, sqrt(2), -pi$이 $RR$의 원소이다.
+  이따금 실수를  *스칼라*라는 이름으로 부른다.
 ]
 The symbol "$in$", if you haven't seen it before, means "is a member of".
 So $3 in RR$ is the statement "$3$ is a real number".
