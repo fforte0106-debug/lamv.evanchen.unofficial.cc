@@ -2,7 +2,7 @@
 
 = The dot product <ch-dot>
 
-The dot product is the first surprising result you'll see in this class,
+내적은 이 수업에서 만나게 될 첫 번째 놀라운 결과이다.
 because it has _two_ definitions that look nothing alike,
 one algebraic and one geometric.
 Because of that, we'll be able to get a ton of mileage out of it.
