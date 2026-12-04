@@ -120,7 +120,7 @@ Hence $bf(v) - bf(u)$ is a vector pointing from $A$ to $B$.
 ) <fig-appendix-dotpf-loc>
 
 We now use @eqn-dot-sq three times as follows:
-$ A B^2 &= (bf(v) - bf(u))(bf(v) - bf(u)) \
+$ A B^2 &= (bf(v) - bf(u)) dot (bf(v) - bf(u)) \
   &= bf(v) dot bf(v) + bf(u) dot bf(u) - 2 bf(u) dot bf(v) \
   &= C A^2 + C B^2 - 2 bf(u) dot bf(v). $
 However, the law of cosines on triangle $A B C$ also tells us that
@@ -157,7 +157,7 @@ As a warmup, try to show that if $bf(u) = vec(a,b)$ is any vector, then $bf(u) d
 #h3[Main proof]
 
 For concreteness, specialize to $RR^2$ and consider $bf(u) dot bf(v)$
-where $bf(u) =  vec(a,b)$ is a unit vector (i.e. $bf(u) = 1$),
+where $bf(u) = vec(a,b)$ is a unit vector (i.e. $|bf(u)| = 1$),
 and $bf(v) = vec(x,y)$ is any vector in $RR^2$.
 Then we want to show that the projection of $bf(v)$ onto $bf(u)$ has length $x a + y b$.
 See @fig-appendix-dotpf-proj.

@@ -31,8 +31,8 @@ I wouldn't worry too much about the axioms until later; for now, read the exampl
 
   - The constant function where $T(bf(v)) = bf(0)$ for every vector $bf(v)$.
   - Projection onto the $x$-axis: $T(vec(x,y)) = vec(x,0)$.
-  - Rotation by an angle.
-  - Reflection across a line.
+  - Rotation by an angle around the origin.
+  - Reflection across a line through the origin.
   - Projection onto the line $y = x$.
   - Multiplication by any $2 times 2$ matrix, e.g. the formula
     $ T(vec(x,y)) = vec(x+2y,3x+4y) $
@@ -83,7 +83,7 @@ you should understand the following important statement that we'll use over and 
 
 #memo[
   Let $T : RR^n -> RR^m$ be a linear transformation.
-  If you know the outputs $T$ on a basis,
+  If you know the outputs of $T$ on a basis,
   then you can deduce the value of $T$ at any other input.
 ]
 
@@ -152,9 +152,9 @@ Here's more examples.
 #soln[
   See @fig-rotate-30.
   By looking at the unit circle, we see that
-  $ T(bf(e_1)) = vec(cos 30 degree, sin 30 degree) = (sqrt(3)/2, 1/2). $
-  The vector $ee_2$ is $90 degree$ further along
-  $ T(bf(e_2)) = vec(cos 120 degree, sin 120 degree) = (-1/2, sqrt(3)/2). $
+  $ T(ee_1) = vec(cos 30 degree, sin 30 degree) = (sqrt(3)/2, 1/2). $
+  The vector $ee_2$ is $90 degree$ further along, so
+  $ T(ee_2) = vec(cos 120 degree, sin 120 degree) = (-1/2, sqrt(3)/2). $
   Glue these together and output $T$ as the matrix
   $ T = mat(sqrt(3)/2, -1/2; 1/2, sqrt(3)/2). #qedhere $
 ]

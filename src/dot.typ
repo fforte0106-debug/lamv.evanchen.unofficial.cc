@@ -122,7 +122,7 @@ I won't dwell on this proof too much in the interest of moving these notes forwa
 
 #figure(
   image("figures/dot-ex2.svg", width: auto),
-  caption: [Two perpendicular dot products],
+  caption: [Two perpendicular vectors],
 ) <fig-dot-ex2>
 
 This example shows something new:
@@ -212,13 +212,13 @@ See the purple vector in @fig-dot-project1.
 
 #remark[
   The projection only depends on the direction of $bf(w)$.
-  So if one had re-done the problem above with $bf(w) = vec(200, 300)$
-  instead of $vec(2,3)$, the answer would be the same.
+  So if one had re-done the problem above with $bf(w) = vec(400, 100)$
+  instead of $vec(4,1)$, the answer would be the same.
 ]
 
 == [RECIPE] Projection <sec-recipe-proj>
 
-This procedure last section works in general for any vectors, in any number of dimensions.
+This procedure from the last section works in general for any vectors, in any number of dimensions.
 The only catch is that we have to pay a bit of attention to $theta < 90 degree$
 and $theta > 90 degree$ behaving slightly differently.
 An example of a situation of that shape is shown in @fig-dot-project2.
@@ -228,10 +228,10 @@ An example of a situation of that shape is shown in @fig-dot-project2.
   caption: [The projection of $bf(v) = vec(-3,3)$ along $bf(w) = vec(4,1)$.],
 ) <fig-dot-project2>
 
-Here, the purple vector points _away_ opposite $bf(w)$.
+Here, the purple vector points _opposite_ $bf(w)$.
 
 In the previous example, we used the word "length" and it was fine.
-In the new figure @fig-dot-project2, we would end up taking negative length instead.
+In @fig-dot-project2, we would end up taking negative length instead.
 That works fine, but it's annoying;
 and so we introduce a new word that works in _both_ cases $theta < 90 degree$
 and $theta > 90 degree$:
