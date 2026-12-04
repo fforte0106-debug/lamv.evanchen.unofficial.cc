@@ -9,16 +9,16 @@
  우린 $RR$을 실수 전체의 집합으로 정의한다. 예컨대 $3, sqrt(2), -pi$이 $RR$의 원소이다.
   이따금 실수를  *스칼라*라는 이름으로 부른다.
 ]
-The symbol "$in$", if you haven't seen it before, means "is a member of".
-So $3 in RR$ is the statement "$3$ is a real number".
-Or $x in RR$ means that $x$ is a real number.
+기호 "$in$"은 혹시 처음 보았다면 "의 원소이다"라는 뜻이다.
+따라서 $3 in RR$는 "$3$은 실수이다"라는 명제이다.
+또는 $x in RR$는 $x$가 실수라는 의미이다.
 
-Unfortunately, right off the bat I have to mention that the notation $RR^n$ could mean two things:
+안타깝게도, 나는 $RR^n$의 표기가 중이적인 뜻을 함의함을 말해야한다:
 #definition[
-  By $RR^n$ we could mean one of two things, depending on context:
+  $RR^n$은 둘 중 하나를 의미하는데, 맥락에 따라 상이하다:
 
-  - The vectors of length $n$, e.g. the vector $vec(pi, 5)$ is a vector in $RR^2$.
-  - The points in $n$-dimensional space, e.g. $(sqrt(2), 7)$ is a point in $RR^2$.
+  - 길이 $n$의 벡터, 가령 벡터 $vec(pi, 5)$은 $RR^2$의 벡터이다.
+  - $n$-차원 공간의 점, 가령 $(sqrt(2), 7)$은 $RR^2$의 점이다.
 ]
 
 To work around the awkwardness of $RR^n$ meaning two possible things,
