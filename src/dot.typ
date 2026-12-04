@@ -80,12 +80,12 @@ I won't dwell on this proof too much in the interest of moving these notes forwa
     $ bf(v) dot bf(w) = - 5 dot 7 sqrt(3) + 5 sqrt(3) dot (-7) = -70 sqrt(3). $
 
   - The geometric definition is a bit more work, see @fig-dot-ex1.
-    In this picture, you can see there are two $30 degree$ angles between the axes,
+    In this picture, you can see there are two $30 degree$ angles between the vectors and the axes,
     and the lengths of the vectors are $10$ and $14$.
     Hence, the angle $theta$ between them is $theta = 90 degree + (30 degree + 30 degree) = 150 degree$.
     So the geometric definition gives that
     $ bf(v) dot bf(w) = |bf(v)| |bf(w)| cos theta = 10 dot 14 dot cos(150 degree)
-      = 140 dot - sqrt(3)/2 = -70sqrt(3). $
+      = 140 dot (-sqrt(3)/2) = -70sqrt(3). $
 ]
 
 #figure(

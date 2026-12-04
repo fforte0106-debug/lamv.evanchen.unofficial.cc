@@ -79,9 +79,10 @@
     html.elem("p")[
       This is an ad-hoc web build made using
       #link("https://typst.app/docs/reference/html/")[experimental HTML export in Typst 0.15],
-      then monkey patched together with duct tape and prayers.
-      It is rough. Some content and layout is likely to be lost in translation.
-
+      then monkey-patched together with duct tape and prayers.
+      It is rough. Some content and layout are likely to be lost in translation.
+    ]
+    html.elem("p")[
       If possible, *consider using the actual PDF* instead: #link(pdf-url).
     ]
     html.elem("h2")[Table of contents]

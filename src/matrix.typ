@@ -97,7 +97,7 @@ That is:
 
 #definition[
   A matrix *encodes all outputs* of a linear transformation $T$
-  by *writing the outputs* of $T(ee_1)$, ..., $T(ee_n)$ as a list of *column vectors*.
+  by *writing the outputs* $T(ee_1)$, ..., $T(ee_n)$ as a list of *column vectors*.
 ]
 
 For example, if you had $T : RR^2 -> RR^2$ with

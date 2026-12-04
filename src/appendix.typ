@@ -168,17 +168,17 @@ See @fig-appendix-dotpf-proj.
 ) <fig-appendix-dotpf-proj>
 
 The basic idea is to decompose $bf(v) = x ee_1 + y ee_2$.
-The length of projection of $bf(v)$ onto $bf(u)$
-can be decomposed then into the lengths of projections of $x ee_1$ and $y ee_2$.
+The length of the projection of $bf(v)$ onto $bf(u)$
+can then be decomposed into the lengths of the projections of $x ee_1$ and $y ee_2$.
 (To see this, tilt your head so the green line is horizontal;
-recall that the black quadrilateral is a rectangle, hence also a parallelogram).
+recall that the black quadrilateral is a rectangle, hence also a parallelogram.)
 In other words,
 $ bf(u) dot bf(v) = bf(u) dot (x ee_1 + y ee_2)
   = x (bf(u) dot ee_1) + y (bf(u) dot ee_2). $
 But we already did the special cases before:
 $ bf(u) dot ee_1 &= a \
   bf(u) dot ee_2 &= b. $
-Hence, we get the right-hand side is
+Hence, we get
 $ bf(u) dot bf(v) = x a + y b, $
 as advertised.
 In summary, by using the black parallelogram, we were able to split $bf(u) dot bf(v)$
