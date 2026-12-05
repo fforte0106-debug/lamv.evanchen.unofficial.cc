@@ -1,15 +1,15 @@
 #import "@local/evan:1.0.0":*
 
-= The dot product <ch-dot>
+= 내적 <ch-dot>
 
 내적은 이 수업에서 만나게 될 첫 번째 놀라운 결과이다.
 대수적 정의와 기하적 정의라는, 서로 전혀 달라 보이는 _두 가지_ 정의를 가지기 때문이다.
 이 덕분에 우린 내적을 아주 유용하게 써먹을 수 있을 것이다.
 
-This will be a general theme across the course:
-almost every new concept we define will have some sort of "algebraic" side
-(like the coordinates for vector addition)
-and some "geometric" side (the parallelogram in @fig-parallelogram).
+이것은 우리 강의의 주된 테마가 될 것이다:
+새롭게 정의되는 거의 모든 개념에는 "대수적" 면모,
+(가령 성분별로 정의되는 벡터의 덧셈 등)
+그리고 몇몇 "기하학적인" 면모가 있다 (@fig-parallelogram 의 평행사변형을 생각하자).
 This is the bar a concept has to pass for us to study it in this class:
 in order for us to deem a concept worthy of our attention in 18.02,
 it must have both an interpretation with algebra and an interpretation in geometry.
