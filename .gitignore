@@ -7,3 +7,16 @@ html/main.typ
 html/_site/
 .last-sync
 .wrangler/
+
+# Build artifacts & auto-generated placeholders
+lamv.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+!figures/*.png
+!figures/*.jpg
+!figures/*.jpeg
+!figures/*.webp
+!figures/*.svg
