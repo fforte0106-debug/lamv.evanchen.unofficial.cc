@@ -1,6 +1,6 @@
 #import "@local/evan:1.0.0":*
 
-= Complex numbers <ch-complex>
+= 복소수 <ch-complex>
 
 == [TEXT] It's a miracle that multiplication in $CC$ has geometric meaning
 
