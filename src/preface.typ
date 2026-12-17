@@ -1,315 +1,256 @@
 #import "@local/evan:1.0.0":*
 
-= Preface
+= 들어가며
 
-At MIT, the course 18.02 (multivariable calculus) is a general institute requirement (GIR);
-every student must pass this class in order to graduate.
-These are lecture notes based upon the fall 2024 instance of the course, taught by Davesh Maulik.
+MIT에서, 코스 18.02 (다변수 미적분학)은 대학의 공통 필수 과목 (GIR)이다;
+즉 모든 학생은 졸업을 위해 수업에서 패스를 받아야 한다.
+이것은 2024년 가을 무렵 Davesh Maulik에 의해 진행된 수업의 강의 노트이다.
 
-== [TEXT] Goals of this book
+== [TEXT] 이 책의 목표
 
-These notes have the following lofty goal:
+이 자료는 다음의 원대한 목표을 지닌다:
 #goal[
-  In theory, an incoming MIT student with a single-variable calculus background
-  should be able to pass the 18.02 final exam
-  by *only* reading these notes and problems, working through several practice final exams,
-  and going to a weekly office-hours#footnote[
-    You can substitute the office hours for a knowledgeable friend, or similar.
-    The point is that you should have at least some access to live Q/A.
-  ] to ask questions to a real human.
+ 이론상 일변수 미적분학 배경지식을 가진 MIT 신입생이
+  *오직* 이 노트와 문제들만 읽고, 기출과 모의 기말고사를 몇 회 풀어보며,
+  주 1회 오피스 아워#footnote[
+    오피스 아워는 잘 아는 친구나 비슷한 사람으로 대신해도 된다.
+    핵심은 최소한 실제 사람에게 실시간으로 질문할 수 있는 방도가 있어야 한다는 것이다.
+  ]에 참석해 실제 사람에게 질문하는 것만으로
+  18.02 기말고사에 합격할 수 있어야 한다.
 ]
-This is ambitious, and your mileage may vary.
-Just to be clear, this text is unofficial material and there is no warranty or promise.
-(Also, if you are actually an MIT student, bear in mind the content of the course
-will vary by instructor.)
-But with this goal in mind, here are some parts of the design philosophy of this book.
+이는 원대한 목표이며, 실제 성과는 사람마다 다를 수 있다.
 
-- *It's practical*. It sticks to the basics and
-  emphasizes giving straight cookbook-like answers to common exam questions.
-  - I better say something about memorizing recipes.
-    In principle, if you have perfect memory, you could potentially get a passing score
-    (but not a perfect score) on the final exam by _only_ memorizing the recipes.
+분명히 밝혀 두자면, 이 글은 비공식 자료이며 어떠한 보증이나 약속도 제공하지 않는다.
 
-    I don't recommend this approach; even a vague conceptual understanding of a recipe
-    is at minimum quite helpful for remembering said recipe.
-    But it may be useful to know in principle that the recipe is all you need,
-    and conversely, that you should have the recipes down by heart.
+(또한 실제로 MIT 학생이라면, 강의 내용은 담당 교수자에 따라 달라질 수 있다는 점을 유념해야 한다.)
 
-- *It's concrete*. We only work in $RR^n$, and not a generic vector space.
-  We don't use anywhere near the level of abstraction as, say, the Napkin#footnote[
-    That's the one at #url("https://web.evanchen.cc/napkin.html"),
-    which _does_ assume a proof-based background.
+그러나 이러한 목표를 염두에 두고, 이 책의 설계 철학을 이루는 몇 가지 요소를 소개한다.
+- *기본기에 충실하다*. 기본에 집중하며 일반적인 시험 문제를 분석하는데 있어 요리 레시피와 같은 절차를 제공한다.
+  - 여기서 레시피를 암기하는 것에 대해 한마디 짚고 넘어가야겠다.
+   이론상 기억력이 완벽하다면, 오직 레시피만 암기해서 기말고사에서 통과 점수(만점은 아니더라도)를 받을 수도 있다.
+
+   이 방법을 추천하지는 않는다. 레시피에 대해 막연하게라도 개념적으로 이해하고 있는 것이 최소한 그 레시피를 기억하는 데는 꽤 도움이 되기 때문이다.
+   다만 원칙적으로는 레시피만 알아도 충분하다는 사실, 그리고 반대로 말하면 레시피만큼은 가슴에 새겨두어야 한다는 사실을 알아두는 것은 유용할 수 있다.
+
+- *구체적이다*. 우린 $RR^n$의 수학만 다루고 일반적인 벡터공간을 사용하지 않는다.
+ 우린 가령 the Napkin 수준의 추상성을 요구하지 않는다#footnote[
+    #url("https://web.evanchen.cc/napkin.html")의 자료이며,
+    수학적 증명에 능숙한 독자들을 위해 _쓰여졌다_.
   ].
-  We don't assume proof experience.
-- *It writes things out and has diagrams*.
-  Many lecture notes were meant to go with a in-person lecture rather than replace it.
-  These notes should stand alone.
-  - Any sentence that would normally be said out loud is written as text.
-  - Any figure that would normally be drawn on the blackboard is actually typeset into the book.
-- *It has full solutions to most of its exercises*.
-  I really believe in writing things out.
-  I'd rather have a small number of exercises with properly documented solutions
-  than an enormous pile of mass-produced questions with no corresponding solutions.
+ 우리는 독자들이 증명에 있어 능숙한 경험을 가지리라 생각하지 않는다.
+- *내용을 전부 글로 다 풀어 쓰고 다이어그램을 포함한다*.
+  많은 강의 노트가 대면 강의를 대체하기보다는 보조하는 용도로 만들어진다.
+  반면 이 노트는 그 자체로 완결성을 갖는다.
+  - 평소 말로 설명할 법한 모든 문장을 텍스트로 적어 둔다.
+  - 평소 칠판에 그려질 만한 그림들은 전부 코드로 짜여 책에 들어있다.
+- *대부분의 연습 문제에 대한 해답이 제공된다*.
+  나는 스스로 써 내려가는 연습이 중요하다고 믿는다.
+  풀이도 없는 대량 생산된 문제 더미보다는, 제대로 된 풀이가 담긴 소수의 연습문제를 두는 편이 낫다.
 
-- *It tries to explain where formulas come from*.
-  For example, these notes spell out how matrix multiplication corresponds
-  to function composition (in @sec-matrix-mult), something that isn't clearly stated in many places.
-  I believe that seeing this context makes it easier to internalize the material.
-- *It marks more complicated explanations as "not for exam"*.
-  I hope the digressions are interesting to you (or I wouldn't have written them).
-  But I want to draw a clear boundary between
-  "this explanation is meant for your curiosity or to show where this formula comes from"
-  compared to "this is something you should know by heart to answer exam questions".
+- *수식의 발견 동기를 설명하려 한다*.
+예를 들어, 이 노트는 많은 곳에서 명확하게 설명하지 않는 행렬의 곱셈이 함수의 합성(@sec-matrix-mult)에 어떻게 대응하는지 자세히 풀어 쓴다.
+  이러한 맥락의 이해를 통해 내용을 내면화하기가 더 쉬워진다고 믿는다.
+- *더 복잡한 설명에는 "시험 범위 아님(not for exam)"이라고 표시해 둔다*.
+  곁가지 설명(digression)들이 흥미롭기를 바란다(그렇지 않았다면 쓰지 않았을 것이다).
+  하지만 "이 설명은 호기심을 충족시키거나 공식의 유래를 보여주기 위한 것"과 
+"이것은 시험 문제를 풀기 위해 반드시 외워 두어야 하는 것" 사이에 명확한 경계를 긋고 싶다.
 
-  There are two kinds of ways we mark things as not for exam:
+  시험 범위가 아님을 표시하는 방법에는 두 가지가 있다:
 
-  - Anything in a gray digression box is not for exam.
+  - 회색 곁가지 상자 안에 있는 내용은 모두 시험 범위가 아니다.
     #digression[
-      Here's an example of a digression box.
+      이것이 회색 곁가지 상자이다.
     ]
 
-  - Anything in an entire section marked *[SIDENOTE]* is not for exam.
+  - *[SIDENOTE]*라 표기된 섹션의 내용은 통째로 시험 범위가 아니다.
 
-- *It's written by Evan Chen*. That's either really good or really bad, depending on your tastes.
-  If you've ever seen me teach a class in person, you know what I mean.
+- 에반 첸(Evan Chen)이 썼다. 취향에 따라 이게 정말 좋을 수도 있고, 정말 나쁠 수도 있다.
+ 내가 직접 수업을 진행하는 모습을 본 적이 있다면 무슨 말인지 알 것이다.
 
-== [TEXT] Prerequisites
+== [TEXT] 배경지식
 
-As far as prerequisites go, this text assumes a working knowledge of pre-calculus
-and calculus as taught in United States high schools.
+선수 과목으로 보자면, 이 교재는 미국 고등학교 과정에서 가르치는 수준의 예비 미적분학(pre-calculus)과 
+미적분학에 대한 실질적인 이해를 전제로 한다
 
-- *Algebra*:
-  You should be able to work with elementary algebra, so that the following statements make sense
+- *대수학*:
+ 고등학교 대수의 기본은 되어 있어서 다음의 논리 전개가 이해 가능해야 한다.
   $ x^2 - 7x + 12 = (x-3)(x-4) = 0 ==> x = 3 " or " x = 4. $
-  You should also be able to solve two-variable systems of equations, such as
+  변수가 둘인 연립방정식도 풀 수 있어야 하는데, 가령
   $ cases(
     5 x - 2 y = 8,
     3 x + 10 y = 16
   ) ==> (x,y) = (2,1). $
 
-- *Trigonometry*: You should be know how $sin$ and $cos$ work, in both degrees and radians.
-  So you should know $sin(30 degree) = 1/2$, and $cos((7 pi) / 6) = -sqrt(3) / 2$.
+- *삼각법*: $sin$과 $cos$의 육십분법과 호도법에서의 작용을 알아야 한다.
+ 즉, 당신은  $sin(30 degree) = 1/2$과 $cos((7 pi) / 6) = -sqrt(3) / 2$를 이해한다.
 
-  You should know a few trig identities; the most important is the double angle formula
+  일부 삼각함수 항등식을 알아야한다; 가장 중요한건 두배각 공식이다.
   $ sin(2theta) &= 2 sin theta cos theta \
     cos(2theta) &= cos^2 theta - sin^2 theta = 2 cos^2 theta - 1 = 1 - 2 sin^2 theta. $
 
-- *Precalculus*: You should know some common formulas covered in precalculus for vectors and matrices:
-  - You should be able to add and scale vectors, like
+- *예비 미적분학*: 예비 미적분학 시간에 배운 벡터와 행렬에 대한 기본적인 연산을 시행할 수 있어야 한다:
+  - 벡터를 더하고 스칼라배 하는 법을 알아야하는데, 이를테면
     $ vec(1,7) + 10 vec(3,5) = vec(1,7) + vec(30,50) = vec(31,57). $
-    (It's really as easy as the equation above makes it look: do everything componentwise.)
-  - You should know the rule for matrix multiplication, so that for example
-    you could carry out the calculation
+    (위의 등식은 짐작이 가는대로 쉬운데, 성분별로 덧셈을 진행하면 그만이다.)
+  - 행렬 곱셈을 수행할 수 있어서 아래의 등식이 이해 가능해야 한다.
     $ mat(1,2,3;4,5,6) mat(7;8;9)
       = mat(1 dot 7 + 2 dot 8 + 3 dot 9; 4 dot 7 + 5 dot 8 + 6 dot 9)
       = mat(50; 122). $
-    If you haven't seen this before, there are plenty of tutorials online; find any of them.
-    Poonen's notes (mentioned later) do cover this for example;
-    see section 1-2 of #url("https://math.mit.edu/~poonen/notes02.pdf").
+    이러한 계산이 익숙하지 않다면, 해당 주제의 온라인 강의가 많다; 아무것이나 찾아보아라.
+    Poonen의 노트 (뒤에서도 언급됨)도 해당 주제를 다룬다;
+    #url("https://math.mit.edu/~poonen/notes02.pdf")의 섹션 1-2를 확인하자.
 
-    You are _not_ expected to have any idea why the heck the rule is defined this way;
-    an explanation for where this rule comes from is in @sec-matrix-mult.
-    So we'll assume you have seen this strange rule before, but don't know what it means.
+   이 규칙이 도대체 왜 이런 식으로 정의되었는지 전혀 알지 못해도 된다. 이 규칙이 어디서 나왔는지에 대한 설명은 `@sec-matrix-mult`에 있다.
+따라서 이 이상한 규칙을 본 적은 있지만 그 의미는 모른다고 가정하고 진행한다.
 
-  - We'll assume you know the formula for the determinant of a $2 times 2$ and $3 times 3$ matrix; that is
-    $ detmat(a,b;c,d) = det mat(a,b;c,d) = a d - b c $
-    and
+  - $2 times 2$ 그리고 $3 times 3$ 행렬의 행렬식 계산을 알고 있다고 가정한다; 이는
+$ detmat(a,b;c,d) = det mat(a,b;c,d) = a d - b c $
+    그리고
     $ detmat(a_1, a_2, a_3; b_1, b_2, b_3; c_1, c_2, c_3)
       = det mat(a_1, a_2, a_3; b_1, b_2, b_3; c_1, c_2, c_3)
       = a_1 detmat(b_2, b_3; c_2, c_3)
       - a_2 detmat(b_1, b_3; c_1, c_3)
       + a_3 detmat(b_1, b_2; c_1, c_2). $
-    (The bars are a shorthand for the $det$ symbol; they're not absolute value bars.)
+    (막대기는 $det$ 기호의 간단한 표기 같은 것이다; 절댓값 표기와 다르다.)
 
-    For example, you should be able to verify the correctness of the following equation:
+    예를들어 다음 등식이 참임을 확인할 수 있어야 한다:
     $ detmat(0, 1, 5; 2, 0, 13; 1, 4, 1) = 51. $
 
-    We won't assume you know where this formula comes from,
-    and in fact we won't be able to explain that within these notes.
-    But if you're curious, you should read Chapter 12 of the Napkin.
+    이 공식이 어디서 나왔는지 알고 있다고 가정하지 않으며, 사실 이 노트 안에서는 그것을 설명할 수 없다. 
+하지만 궁금하다면 냅킨(Napkin)의 12장을 읽어 보면 된다.
 
-- *Calculus*: You should know single variable derivatives and integrals, for example:
-  - You should be able to differentiate $x^7 + sin(x)$ to get $7x^6 + cos(x)$.
-  - You should be able to integrate $integral_0^1 x^2 dif x$ to get $1/3$.
+- *미적분학*: 일변수 함수의 미분과 적분을 알고 있어야 한다. 예를 들어 다음과 같다.
+ - $x^7 + \sin(x)$를 미분해서 $7x^6 + \cos(x)$를 구할 수 있어야 한다.
+ -$\int_0^1 x^2 \, dx$를 적분해서 $1/3$을 구할 수 있어야 한다.
 
-  This is covered in the course 18.01 at MIT,
-  and also in the AP calculus courses in the United States.
+  이 내용은 MIT의 18.01 강좌와 미국의 AP 미적분학 과정에서도 다룬다.
 
-  One note: *by $log(x)$ we mean the _natural_ log with base $e$*.#footnote[I considered
-    using the notation $ln(x)$ to avoid confusion.
-    However, $ln(x)$ is never used by mathematicians past introductory calculus;
-    see #url("https://math.stackexchange.com/q/293783/229197").
-    I figured I should just get you used to $log(x)$ being base $e$ now.
-    There's a real chance that if you take an 18.02 exam at MIT,
-    the professor straight-up forgets to remind the students that $log(x)$ is base $e$,
-    because they haven't used $ln(x)$ in a quarter century.
-  ]
-  We will never use a base-2 or base-10 logarithm in these notes.
+한 가지 주의할 점은, ***$\log(x)$는 밑이 $e$인 자연로그를 뜻한다는 것이다*.**#footnote[혼동을 피하려고 $\ln(x)$ 표기를 쓰는 것도 고려했다.
+하지만 입문 미적분학을 넘어서면 수학자들은 $\ln(x)$를 전혀 쓰지 않는다.
+#url("[https://math.stackexchange.com/q/293783/229197](https://math.stackexchange.com/q/293783/229197)")를 참고하라.
+지금부터 $\log(x)$가 밑이 $e$라는 표기에 익숙해지는 편이 낫겠다고 판단했다.
+MIT에서 18.02 시험을 치를 때 교수가 사반세기 동안 $\ln(x)$를 써 본 적이 없기 때문에,
+$\log(x)$가 밑이 $e$라는 사실을 학생들에게 일깨워 주는 것 자체를 깜빡할 가능성이 꽤 있다.
+]
+이 노트에서는 밑이 2이거나 10인 로그는 절대 사용하지 않는다.
 
 #tip[
-  If you're not at MIT, you should replace the words "18.01" and "18.02" with
-  the course names corresponding to "single-variable calculus"
-  and "multi-variable calculus" at your home institution.
+  당신이 MIT의 학생이 아니라면, "18.01"과 "18.02"라는 표현을 소속 학교의 
+'일변수 미적분학'과 '다변수 미적분학'에 해당하는 과목명으로 생각하면 된다.
 ]
 
-This book assumes no proof-based background.
+이 책은 독자들이 증명에 익숙할 것을 염두에 두지 않는다.
 
-== [TEXT] Topics covered
+== [TEXT] 다루는 주제들
 
-Here is a brief overview of what happens in these parts.
+/ Alfa and Bravo: 이 파트는 선형대수학(벡터와 행렬)을 다룬다. 선형대수학에 대한 실질적인 
+이해가 중요하기 때문에 의도적으로 배치했다. 
+사실 수학 전공자를 위한 본격적인 다변수 미적분학 강좌를 설계한다면, 
+제대로 된 선형대수학을 한 학기 먼저 수강한 뒤에 이 내용을 배치할 것이다.
 
-/ Alfa and Bravo: This part covers *linear algebra* (vectors and matrices).
-  This is intentional, because some working knowledge of linear algebra is important.
-  In fact, if I was designing a serious course in multivariable calculus for math majors,
-  it would come after an entire semester of properly-done linear algebra first.
+/ Charlie: 이 짧은 파트는 복소수 $\mathbb{C}$에 대한 복습이다. 
+솔직히 이게 왜 18.02 과정에 포함되는지는 잘 모르겠지만, 실제로 포함된 내용이라 짧은 챕터 하나로 넣었다.
 
-/ Charlie: This short part is review of the *complex numbers* $CC$.
-  I actually don't know why this is part of 18.02, to be honest,
-  but since it happened I included a short chapter on it.
+/ Delta: 매개변수 함수 $\mathbf{r}(t)$(벡터 공간 $\mathbb{R}^n$을 통과하는 시간으로 색인된 궤적)로 
+흔히 생각하는 $\mathbf{r} : \mathbb{R} \to \mathbb{R}^n$ 형태의 함수 미적분학을 다룬다. 
+이 파트는 거의 대부분 18.01 내용이기 때문에 쉽게 느껴진다. 그래서 분량도 몇 쪽밖에 되지 않는다.
 
-/ Delta: Covers the calculus of functions $bf(r) : RR -> RR^n$,
-  which is usually thought of as a *parametric* function $bf(r)(t)$
-  (a time-indexed trajectory through the vector space $RR^n$).
-  This part turns out to be easy because it's pretty much all 18.01 material.
-  This part is therefore also only a few pages long.
+/ Echo and Foxtrot: 다변수 함수 $f : \mathbb{R}^n \to \mathbb{R}$의 미분과 그러한 함수의 최적화를 다룬다. 
+이 두 파트의 주인공은 기울기(gradient) $\nabla f$로, 접하게 될 거의 모든 유형의 문제에 등장한다. 
+본격적인 다변수 미적분학이 쓰이는 첫 번째 구간이다.
 
-/ Echo and Foxtrot: Cover the *differentiation of multivariable functions* $f : RR^n -> RR$,
-  and the optimization such functions.
-  The star of these two parts in the gradient $nabla f$,
-  which gets airtime in virtually every kind of question you'll see.
-  This is the first serious multivariable calculus usage.
+/ Golf: 적분을 다루는 파트 중 첫 번째로, 함수 $f : \mathbb{R}^2 \to \mathbb{R}$의 이중적분을 다룬다.
+이중적분을 정의하고 이를 계산하는 기법들을 익힌다./ Hotel: 이 파트는 공간상의 스칼라 함수 $f : \mathbb{R}^3 \to \mathbb{R}$의 적분을 다룬다. 
+이중적분과 다를 바 없는 삼중적분을 소개하고, 호의 길이와 표면적에 관한 부수적인 이야기도 곁들인다.
 
-/ Golf: This part covers *double integrals of functions* $f : RR^2 -> RR$,
-  the first of the parts on integration.
-  We define the double integral and cover techniques for computing them.
+/ India: 이 파트는 곡선 위에서의 벡터장 $\mathbf{F} : \mathbb{R}^n \to \mathbb{R}^n$의 선적분, 즉 일과 2차원 선속(flux)을 다룬다. 
+유명한 grad, div, curl이 이곳에서 처음 언급되며, 이 모든 것을 하나로 묶는 일반화된 스토크스 정리도 함께 나온다.
+다변수 미적분학을 상징하는 핵심 파트이다(마치 프랑스를 에펠탑과 연관 짓는 것과 비슷하다).
 
-/ Hotel: This part covers *integrals of scalar functions in space* $f : RR^3 -> RR$.
-  It introduces the triple integral (which isn't any different from double integral)
-  as well as a side detour on arc length and surface area.
+/ Juliett: 이 파트는 곡면 위에서의 벡터장 $\mathbf{F} : \mathbb{R}^3 \to \mathbb{R}^3$의 면적분, 즉 면속(flux integral)을 다룬다.
+스토크스 정리의 여러 형태가 추가로 제시된다./ Kilo: 앞선 모든 파트를 아우르는 연습문제들이다.
 
-/ India: This part covers *line integrals of vector fields* $bf(F) : RR^n -> RR^n$ over a *curve*;
-  that is, work and 2D flux.
-  The famous grad, div, and curl are first mentioned here,
-  together with the generalized Stokes' theorem that ties them all together.
-  This is the iconic part of multivariable calculus
-  (kind of like how France is associated with the Eiffel tower, say).
+/ Lima: 본문 연습문제의 풀이이다.
 
-/ Juliett: This part covers *surface integrals of vector fields* $bf(F) : RR^3 -> RR^3$
-  over a *surface*; that is, the flux integral.
-  More versions of Stokes' theorem are given.
+/ Mike: 지나치게 긴 곁가지 설명 같은 잡다한 내용을 담은 부록이다.
 
-/ Kilo: Exercises covering all the earlier parts.
+(Alfa, Bravo, Charlie 등의 단어는 #link("[https://w.wiki/4ur](https://w.wiki/4ur)")[NATO 음성 알파벳]에서 가져온 것으로, 
+이 책의 저자는 #link("[https://web.evanchen.cc/puzzlehunt.html](https://web.evanchen.cc/puzzlehunt.html)")
+[퍼즐 헌트]에 과도하게 노출되면서 외우게 되었다.)
 
-/ Lima: Solutions to exercises from the text.
+== [TEXT] 책의 구조
 
-/ Mike: Appendix of odds and ends such as excessively long digressions.
+모든 섹션에 서로 다른 제목(머리글)이 붙어 있다는 사실을 곧 눈치채게 될 것이다. 각 표시가 의미하는 바는 다음과 같다.
 
-(The words Alfa, Bravo, Charlie, etc.~are from the
-#link("https://w.wiki/4ur")[NATO phonetic alphabet]
-which the author of this book has memorized from overexposure to
-#link("https://web.evanchen.cc/puzzlehunt.html")[puzzle hunts].)
+/ TEXT: 전통적인 줄글 설명이다. 강의 시간에 들을 법한 설명을 담아 두었다.
+/ RECIPE: 시험에 필요한 최종 해법인 레시피만 담고 있다. 앞에서도 말했듯 레시피만 무작정 외우는 방식은 좋아하지 않지만,
+이론상 이 부분만 봐도 시험을 통과할 수 있을지 모른다.
+/ SIDENOTE: 선택적으로 읽는 심화 논의다. 흥미가 없다면 건너뛰어도 된다.
+/ RECAP: 해당 챕터에서 다룬 내용의 요약이다.
+/ EXER: 풀어 볼 연습문제다. 별표가 붙은 문제는 실제 MIT 강좌에 출제되는 문제보다 더 어렵다.
 
-== [TEXT] The structure of this book
+특정 내용이 어디서 시작하고 끝나는지 표시하는 색깔 있는 상자들도 보게 될 것이다.
+이 상자들은 따로 설명하지 않아도 직관적으로 알 수 있을 것이다.
 
-You will quickly notice that all the sections are labeled with different headings.
-Here's an explanation of what they mean.
-
-/ TEXT: Good old prose.
-  An explanation like you might hear in a lecture.
-/ RECIPE: Has only the final recipe, as you need it on the exam.
-  As I mentioned before, I don't like the idea of just memorizing recipes,
-  but in theory you might still be able to pass the exams by doing only this.
-/ SIDENOTE: An optional extended discussion.
-  You can skip these unless you're interested in them.
-/ RECAP: A summary of what happened in the chapter.
-/ EXER: Problems to work on.
-  Starred exercises are harder than questions that will appear in the actual MIT course.
-
-You'll also see some colored boxes that mark where certain chunks begin and end.
-These should be self-explanatory.
-
-== [TEXT] Other references
-
-The best resource I have for 18.02 in text is definitely Bjorn Poonen's fall 2021 notes,
-available at
+내가 가진 18.02 텍스트 자료 중 최고는 단연 비외른 푸넨(Bjorn Poonen)의 2021년 가을 학기 노트로,
 #align(center)[
-  #url("https://math.mit.edu/~poonen/notes02.pdf").
+#url("https://math.mit.edu/~poonen/notes02.pdf")
 ]
-Poonen is a really great writer of mathematical exposition in general,
-and I highly recommend these notes as a result.
-In fact, I will even tell you, for each part,
-what the corresponding sections of Poonen are if you decide something I write
-doesn't make sense and you want to reference the corresponding text.
-(That said, this text should stand alone.)
+에서 볼 수 있다. 푸넨은 전반적으로 수학적 개념을 정말 훌륭하게 풀어 쓰는 저자이며, 그만큼 이 노트를 강력히 추천한다. 
+사실 내 글 중 이해가 되지 않는 부분이 있어서 관련 텍스트를 참고하고 싶을 때를 대비해, 
+각 파트마다 푸넨 노트의 어느 섹션이 해당하는지도 알려 줄 것이다. (그렇긴 해도, 이 교재는 그 자체로 완결성을 갖는다.)
 
-There are many other resources on multivariable calculus out there too.
-For example,
-#link("https://ocw.mit.edu/courses/18-02-multivariable-calculus-spring-2006/pages/readings/supp_notes/")[MIT OpenCourseWare]
-has some supplementary notes and problems still used by the math department.
-And so on.
-You can also find countless final exams from previous years of 18.02 on OCW.
+이 밖에도 다변수 미적분학에 관한 자료는 많이 있다.
+가령, #link("https://ocw.mit.edu/courses/18-02-multivariable-calculus-spring-2006/pages/readings/supp_notes/")[MIT OpenCourseWare]에는 
+수학과에서 지금도 사용하는 보충 노트와 문제들이 올라와 있다. 그 외에도 많다. 또한 OCW에서 지난 18.02 기말고사 기출문제를 수도 없이 찾을 수 있다.
 
-I think the term "treatment" for the way a course is taught is apt,
-because it reflects a reality about education:
-like medicine, there is no one treatment that works for everyone.
-In theory, there might be some people who only read this book and that's all they need.
-In practice, many of you would benefit from asking friends to explain things differently
-for the sections of the book that don't work from you,
-or consulting another text when things here don't suit you.
-You should not feel under any obligation to treat this book as the one true bible of 18.02.
-This book is meant to be an aid, not a cage.
+수업이 진행되는 방식을 가리키는 "처방(treatment)"이라는 표현이 적절하다고 생각한다. 
+의학과 마찬가지로 교육에서도 모든 사람에게 똑같이 잘 맞는 단 하나의 처방이란 존재하지 않는다는 현실을 잘 반영하기 때문이다. 
+이론상으로는 이 책만 읽어도 필요한 것을 다 얻는 사람이 있을지도 모른다. 
+하지만 현실에서는 책의 내용 중 잘 맞지 않는 부분이 있을 때 친구에게 다른 방식으로 설명해 달라고 부탁하거나, 
+이곳의 설명이 와닿지 않을 때 다른 교재를 참고하는 것이 큰 도움이 될 것이다. 
+이 책을 18.02의 유일하고 절대적인 성경으로 대해야 한다는 의무감을 느낄 필요는 전혀 없다. 
+이 책은 당신을 돕기 위한 도구이지, 가두기 위한 감옥이 아니다.
 
-== [SIDENOTE] If you're thinking of becoming a math major
+== [SIDENOTE] 수학 전공을 고려하고 있다면
 
-If you're thinking of becoming a math major, there's some advice in @appendix-math-major.
+수학 전공을 생각하고 있다면, @appendix-math-major에 몇 가지 조언을 적어 두었다.
+== [SIDENOTE] 내 연습문제들은 더 어려우니까, 시간을 충분히 들여도 된다.
 
-== [SIDENOTE] My exercises are harder, so take your time
+연습문제를 출제할 때 학습 목적을 위해 약간의 사고력과 이해를 요구하는 문제들을 만들어 보려고 했다. 
+타이머가 꺼진 상태에서 연습문제를 통해 당신의 한계를 살짝 넓혀 보려 한다. 시간을 들여 차분히 생각할 기회를 조금이나마 주고 싶다. 
+이렇게 해야 내용을 더 잘 체화시킬 수 있고, 결국 그 보람이 있을 것이라고 생각한다.
 
-When setting exercises, I tried to come up with questions
-that require a bit of thought and understanding, for learning purposes.
-I'm intentionally trying to stretch you slightly with my exercises while the timer is off ---
-I want to give you a little bit of an opportunity to take your time and think.
-I think you'll internalize the material better this way and it'll pay off.
+하지만 실제로 18.02 중간고사를 치를 때는 생각할 시간이 없다.
+#footnote[인도에 있다면 JEE 시험은 실질적인 이해보다 속도와 요령을 훨씬 더 요구할 텐데, 
+그런 고통을 겪어야 한다니 미안하게 생각한다.] 각 문제를 5~10분 안에 풀어야 한다. 
+그러니 반대로 말하면, 실제 중간고사 문제의 50%~80%는 머리를 *끄고* 레시피를 토씨 하나 
+안 틀리고 따라 하기만 해도 풀린다는 사실을 발견하고 기분 좋게 놀라게 될 것이다. 
+짧은 시간 제한과 방대한 분량 때문에 어쩔 수 없이 그렇게 출제된다.
 
-But when you actually take an 18.02 midterm in real life,
-you have no time to think#footnote[
-  If you're in India, the JEE exam is even more about speed and tricks
-  than having any real understanding, and I apologize that you have to suffer through it.
-]--- you have to answer each question in 5-10 minutes.
-So on the flip side, you will probably be pleasantly surprised when you find that
-50%-80% of real midterm questions can be solved by turning _off_
-your brain and following recipes to the letter.
-It has to be this way because of the short time limit and the amount of material.
+이 모든 말의 요지는, *이 책의 연습문제가 더 어렵다고 느끼더라도 낙담하지 말라*는 것이다. 
+애초에 그렇게 설계되었다. 실제 시험에서는 시간 제한이 짧은 대신, 틀에 박혀 있고 별생각 없이 풀 수 있는 문제들이 많이 나올 것이다.
 
-All this is to say to *not be discouraged if you find the exercises in this book harder*.
-It's by design.
-The real exam will have many cookie-cutter no-thought questions
-in return for the short time limit.
+(대부분의 교재와 마찬가지로, 별표가 붙은 연습문제는 더 어렵다.)
 
-(Like most textbooks, the starred exercises are more challenging.)
+== [SIDENOTE] 고마운 사람들
 
-== [SIDENOTE] Acknowledgments
+이 강좌를 가능하게 해 준 교직원들과 다른 분반(recitation) 조교들에게 감사한다.
+특히 올해 강좌를 온 마음을 다해 이끌어 준 데이브시 몰릭(Davesh Maulik)과 
+보이지 않는 곳에서 수많은 일을 처리해 준 카롤 바치크(Karol Bacik)에게 감사한다. 
+또한 다양한 행정 절차를 조율해 주고, 특히 여러 차례 촉박하게 강의실을 예약하는 데 도움을 준 세파냐 호프(Sefanya Hope)에게도 감사한다.
 
-- Thank you to the staff and other recitation leaders who made this course possible;
-  particularly Davesh Maulik for leading the instance of the course this year full-heartedly
-  and Karol Bacik for making so much happen behind the scenes.
-  Thanks also to Sefanya Hope for coordinating many other logistics,
-  and particularly for helping me book classrooms on short notice on many occasions.
+아울러 자신의 분반 수업에서 다룬 @exer-lm-abs, @exer-parabola-1, @exer-parabola-2, @exer-parabola-3 
+문제를 사용할 수 있게 허락해 준 팅웨이 차오(Ting-Wei Chao)에게도 감사한다.
 
-  I also thank Ting-Wei Chao for his permission to use @exer-lm-abs,
-  @exer-parabola-1, @exer-parabola-2, @exer-parabola-3 from his recitation section.
+매주 월요일과 수요일 오전 9시에 열린 내 분반 수업에 꾸준히 출석해 준 모든 학생
+(그리고 공식적으로는 다른 분반에 등록되어 있지만 굳이 내 수업을 찾아온 학생들까지!)에게 감사한다. 
+정말 대단한 아침형 열정이다. 강사의 열정이 전염될 수 있다는 말이 있지만, 학생들의 열정 또한 분명히 전염될 수 있다고 생각한다.
 
-- Thank you to all the students in my recitation session
-  (and those officially enrolled in other sessions, but who came to my session anyway!)
-  who regularly attended my class every Monday and Wednesday at 9am.
-  That's some real early-morning dedication.
-  There's a saying that the enthusiasm of an instructor can be contagious,
-  but I definitely think the enthusiasm of students can be as well.
-  - In particular, I got many words of thanks and encouragements
-    from my students this year, which I am grateful for.
-    I certainly wouldn't have had the motivation to type these notes without these kind words.
+특히 올해 학생들에게 감사와 격려의 말을 많이 들었고, 그에 대해 매우 고맙게 생각한다. 
+이런 따뜻한 말들이 없었다면 이 노트를 작성할 동기를 얻지 못했을 것이다.
 
-- I thank
+- 감사의 말을 전한다.
   Aaryan Vaishya,
   Alan Cheng,
   Aleksij Tasikj,
@@ -335,72 +276,67 @@ in return for the short time limit.
   Shivsai Sharda,
   Siddhanta Mishra, and
   Teruma Kawakubo
-  for many corrections.
+  오류를 수정하는데 보탬이 됐다.
 
-  (Your name could be here too --- find me some typos!
-  If you know how to open a GitHub pull request,
-  the relevant repository is #url("https://github.com/vEnhance/lamv.evanchen.cc").)
+  (당신의 이름도 실릴 수 있다 --- 오타를 발견해라!
+ GitHub pull request를 다루는 법을 안다면,
+  현재 접속 가능한 링크는 #url("https://github.com/vEnhance/lamv.evanchen.cc")과 같다.)
 
-- Thank you to Catherine Xu for the cover art.
-  You can download a full-resolution copy at
-  #url("https://web.evanchen.cc/textbooks/lamv-cover-art.png")
-  or find it in the GitHub repository.
+-표지 아트를 그려 준 캐서린 쉬(Catherine Xu)에게 감사한다.
+고해상도 사본은
+#url("[https://web.evanchen.cc/textbooks/lamv-cover-art.png](https://web.evanchen.cc/textbooks/lamv-cover-art.png)")
+에서 내려받거나 GitHub 저장소에서 찾을 수 있다.
 
-- Thanks to OpenAI for gifting me a Plus subscription to ChatGPT 4o.#footnote[Well,
-    okay, if I'm being totally honest this might have been an accident on OpenAI's part.]
-  Here, 4o was used primarily to help put together step-by-step solutions to routine exercises;
-  these generally needed a lot of editing, but it was still faster than writing
-  by hand.#footnote[I'd say roughly a third of the output from each solution survived editing.
-    Even then, because it's faster to edit or rewrite text in Vim
-    than write from scratch, it still saved time.
-    It's also nice to not have to worry about sign errors or dropped factors of $2$.
+- ChatGPT 4o의 Plus 구독권을 선물해 준 OpenAI에 감사한다.#footnote[솔직히 말하자면, OpenAI 쪽의 실수였을 수도 있겠다.]
+이곳에서 4o는 주로 평이한 연습문제들의 단계별 풀이를 구성하는 데 활용되었다.
+보통 손질이 꽤 많이 필요했지만, 처음부터 손으로 직접 쓰는 것보다는 빨랐다.
+#footnote[각 풀이 출력물에서 편집을 거치고 살아남은 부분은 대략 3분의 1 정도라고 본다.
+그래도 Vim에서 텍스트를 수정하거나 다시 쓰는 것이 백지부터 작성하는 것보다 빠르기 때문에 여전히 시간이 절약되었다.
+부호 실수나 $2$를 빠뜨리는 실수를 걱정하지 않아도 된다는 점도 좋았다. 
+사람이 풀이를 쓸 때는 타이핑이 느리기 때문에, 본인에게 아주 평범하거나 자명한 단계를 건너뛰는 쪽으로 게으름을 피우게 된다고 생각한다. 
+LLM은 그와 반대되는 문제를 겪는다. 하지만 지나치게 장황한 풀이를 다듬는 것이 너무 간략한 풀이에 살을 붙이는 것보다는 쉽다.]
+반면 전체적인 서사와 큰 틀의 구성, 그리고 지루하지 않은 연습문제의 선별과 제작은 여전히 내가 직접 주도했다. 
+(나는 자료를 구성하는 방식에 대해 꽤 확고한 주관이 있고, 어쨌든 그것이 글쓰기의 재미 중 하나다. 
+또한 가르칠 때 형성된 약간 퉁명스럽고 비꼬는 듯한 페르소나가 문체—예를 들어 @fig-cross-meme 같은 곳—에서도 드러나는데, 그것을 포기하고 싶지는 않았다.)
 
-    I think when humans write solutions they err on the size of laziness
-    in skipping steps that are really routine or obvious to them, because typing is slow.
-    LLM's have the opposite problem.
-    But it's easier to trim down an overly verbose solution
-    than to flesh out one that's too terse.
-  ]
+-이 책은 LaTeX으로 작성되지 않았다!
+최근 출시된 Typst 0.15 버전으로 작성되었으며,
+그 소스는 #url("https://github.com/typst/typst")에서 오픈소스로 공개되어 있다.
+편집기로는 NeoVim을 사용했고, 웹 앱이 아니라 모든 작업을 로컬에서 진행했다.
 
-  In contrast, I still controlled the overall narrative and the high-level organization,
-  as well as the selection and crafting of the non-boring exercises.
-  (I'm pretty opinionated about the way I structure my material,
-  and that's one of the fun parts of writing anyway.
-  I've also developed a bit of a snarky persona when teaching that you can see
-  in my writing style, e.g., @fig-cross-meme, and I didn't want to relinquish that.)
+백슬래시 키나 중괄호를 끊임없이 누르지 않고도 수식을 적을 수 있어서 정말 좋았고, 
+컴파일러도 훨씬 빨랐기 때문에 전반적으로 Typst 사용 경험에 꽤 만족했다.
+Typst는 비교적 새로운 도구이니 직접 써 보고 싶다면 한번 살펴보길 바란다!
 
-- This book was not written in LaTeX!
-  It's written in the recently released version of Typst 0.15,
-  which is open source at #url("https://github.com/typst/typst").
-  I used NeoVim as an editor, doing everything locally rather than by web app.
+이 교과서의 소스 코드는
+#url("https://github.com/vEnhance/lamv.evanchen.cc")
+에서 볼 수 있다.
+이 책은 evan.typ이라는 외부 파일에 의존하는데, 이 파일은 내
+#link("https://github.com/vEnhance/dotfiles/tree/main/local/share/typst/packages/local/evan/1.0.0")[dotfiles 저장소]
+에서 찾을 수 있다.
+evan.typ에서 이미 활용된 몇몇 패키지에도 감사한다.
 
-  It was really nice being able to write math without having to constantly use the
-  backslash key or the curly brace, and the compiler was much faster,
-  so I was overall quite impressed with my Typst experience.
-  Typst is quite new and you should check them out if you'd like to give them a try!
+== [TEXT] 팬 번역
 
-  You can see the source code for this textbook at
-  #url("https://github.com/vEnhance/lamv.evanchen.cc").
-  Note that it relies on an external file called `evan.typ`
-  which you can find in my
-  #link("https://github.com/vEnhance/dotfiles/tree/main/local/share/typst/packages/local/evan/1.0.0")[dotfiles repository].
-  Thanks to the couple packages that were already used in `evan.typ`:
-  - The v2 version of #url("https://github.com/sahasatvik/typst-theorems").
-  - The v1 version of #url("https://github.com/jomaway/typst-gentle-clues").
+MIT OpenCourseWare에서 사용하는 CC BY-NC-SA 4.0 라이선스는 호환 가능한 라이선스 하에서 이 책의 비상업적 팬 번역을 허용할 만큼 관대하다. 
+이 텍스트를 다른 언어로 번역하고 싶다면 얼마든지 해도 좋다.
 
-- Most of the figures in this text are manually drawn
-  in #link("https://asymptote.sourceforge.io")[Asymptote].
-  (I think a lot of mathematicians use TikZ, but I'm more used to Asymptote now.)
+현재까지 내가 파악하고 있는 번역 작업은 다음과 같다.
 
-== [TEXT] Fan translations
+간체 중국어: #url("https://github.com/Madin-David/lamv-zh")
 
-The CC BY-NC-SA 4.0 license used by MIT OpenCourseWare is permissive enough to
-allow noncommercial fan translations of the book under compatible license.
-If you'd like to translate this text to a different language,
-you're welcome to do so.
+이러한 번역을 유지, 관리해 주는 이들에게 감사의 말을 전한다!
 
-So far, I am aware of the following translation efforts:
+== [TEXT] 한국어 번역본에 대해
 
-- Simplified Chinese at #url("https://github.com/Madin-David/lamv-zh")
+한국과학영재학교(KSA) 1학년에 재학 중인 학생 RH입니다. 
+저희 학교에서는 고학년부터 다변수 미적분학 수업을 수강하고 성적을 받아야 합니다.
+이를 대비할 학습 자료를 찾던 중 에반 첸(Evan Chen)의 강의 노트를 접하게 되었습니다. 
+평소 에반 첸의 저작물에 깊은 관심이 있었으며, 특히 수학 올림피아드계에서 보여 준 그의 활약을 좋아했습니다. 
+그러나 자료가 영어로 작성되어 있어 학습에 어려움이 있었고, 외국어 원서를 읽는 데 부담을 느끼는 친구들에게 보탬이 되고자 번역을 결심했습니다. 
+번역을 진행하며 에반 첸이 다변수 미적분학을 전개하는 방식에 깊이 감탄했습니다.
+그가 수학을 바라보는 방식에는 한 종류의 예술성이 내제돼 있습니다.
+이 번역본이 KSA 학우들은 물론, 다른 경로로 이 자료를 접하여 수학에 흥미를 느끼게 된 선후배 여러분께도 도움이 되기를 바랍니다.
 
-I'm grateful to the maintainers of these translations!
+한편, 저는 GitHub를 능숙하게 다룰 줄 몰라 생성형 인공지능의 도움을 받아 바이브 코딩(vibe coding) 방식으로 작업을 진행했습니다. 
+2026년 12월부터 시작한 이 작업은 저에게 무척 즐거운 경험이었습니다.
